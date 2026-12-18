@@ -1,0 +1,9 @@
+{
+    "geode": ">=6.0.0",
+    "version": "1.0.0",
+    "id": "antiprime.auth-spoof-test-suite",
+    "name": "Autobuild Auth Spoof Test Suite",
+    "developer": "Autobuild Developer",
+    "description": "Local authentication-security test harness for the developer's own Geode mods.",
+    "dependencies": {}
+}
