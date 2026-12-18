@@ -1,0 +1,52 @@
+name: Build Geode mod (multi-platform)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+            target: Win64
+          - name: macOS
+            runner: macos-latest
+            target: MacOS
+          - name: iOS
+            runner: macos-latest
+            target: iOS
+          - name: Android ARM32
+            runner: ubuntu-latest
+            target: Android32
+          - name: Android ARM64
+            runner: ubuntu-latest
+            target: Android64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
+          target: ${{ matrix.target }}
+
+      - name: Upload .geode package
+        uses: actions/upload-artifact@v7
+        with:
+          name: auth-test-suite-${{ matrix.target }}
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
+          retention-days: 14
